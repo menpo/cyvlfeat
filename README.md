@@ -33,7 +33,7 @@ At the moment, the following methods from vlfeat are exposed:
 
 Installation
 ------------
-Wheels with VLFeat bundled are published to PyPI for CPython 3.10-3.14 on Linux (x86_64 and aarch64,
+Wheels with VLFeat bundled are published to PyPI for CPython 3.10-3.15 on Linux (x86_64 and aarch64,
 glibc and musl), macOS (arm64 and x86_64) and Windows, so no compiler, conda or system ``vlfeat`` is needed:
 
     pip install cyvlfeat

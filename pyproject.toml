@@ -38,9 +38,9 @@ local_scheme = "no-local-version"
 testpaths = ["cyvlfeat"]
 
 [tool.cibuildwheel]
-# One wheel per CPython 3.10-3.14 (the extensions are not abi3 and not free-threading aware, so no
+# One wheel per CPython 3.10-3.15 (the extensions are not abi3 and not free-threading aware, so no
 # cp3xxt builds). VLFeat is compiled into the wheel, so there is nothing to repair/bundle.
-build = ["cp310-*", "cp311-*", "cp312-*", "cp313-*", "cp314-*"]
+build = ["cp310-*", "cp311-*", "cp312-*", "cp313-*", "cp314-*", "cp315-*"]
 skip = ["*-win32", "*_i686", "*t-*"]
 test-requires = ["pytest", "scipy>=1.10", "pooch"]
 # run from outside the checkout so the installed wheel is what gets imported
