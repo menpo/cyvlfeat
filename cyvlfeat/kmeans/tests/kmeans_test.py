@@ -1,6 +1,7 @@
 from __future__ import division
 from cyvlfeat.kmeans import kmeans, kmeans_quantize, ikmeans, ikmeans_push, hikmeans, hikmeans_push
 import numpy as np
+import pytest
 
 
 def set_distance(values1, values2):
@@ -203,5 +204,22 @@ def test_hikmeans():
     assert found_assignments.dtype == np.uint32
     assert found_assignments.shape == (num_data, tree_structure.depth)
 
+
+
+def test_hikmeans_rejects_degenerate_parameters():
+    # #80: num_centers=1 passed the size guard and died with a
+    # ZeroDivisionError in the depth computation (log(1) == 0);
+    # num_leaves=0 died with a math domain error. Both must now say
+    # what is actually wrong.
+    data = np.zeros((10, 4), dtype=np.uint8)
+
+    with pytest.raises(ValueError, match='num_centers must be >= 2'):
+        hikmeans(data, num_centers=1, num_leaves=10)
+
+    with pytest.raises(ValueError, match='num_centers must be >= 2'):
+        hikmeans(data, num_centers=0, num_leaves=10)
+
+    with pytest.raises(ValueError, match='num_leaves must be >= 1'):
+        hikmeans(data, num_centers=2, num_leaves=0)
     assignments_2 = hikmeans_push(data, tree_structure)
     assert np.allclose(found_assignments, assignments_2)

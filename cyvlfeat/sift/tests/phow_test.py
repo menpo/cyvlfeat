@@ -20,3 +20,12 @@ def test_phow(color):
     else:
         frames, descriptors = phow(img_rgb, color=color)
         assert descriptors.shape[1] == 128*3
+
+
+@pytest.mark.parametrize('color', ['rgb', 'hsv', 'opponent'])
+def test_phow_accepts_plain_2d_grey_image(color):
+    # #80: a plain 2-D greyscale array (as sift/dsift accept) crashed the
+    # non-gray branch with IndexError on I.shape[2] before the intended
+    # grey-stacking branch could run. It must stack like [H, W, 1] does.
+    frames, descriptors = phow(img_gray.copy(), color=color)
+    assert descriptors.shape[1] == 128*3
