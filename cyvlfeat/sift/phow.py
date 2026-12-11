@@ -103,7 +103,9 @@ def phow(image, verbose=False, fast=True, sizes=(4, 6, 8, 10), step=2, color='gr
         num_channels = 3
 
         # case where user inputs, color ='rgb' or 'hsv'or 'opponent' but I is greyscale.
-        if I.shape[2] == 1:
+        # A plain 2-D greyscale array has no shape[2] at all (sift/dsift accept
+        # those), so it must take this branch too, not crash before it.
+        if I.ndim == 2 or I.shape[2] == 1:
             I = np.dstack([I, I, I])
 
         # case where user inputs, color ='rgb' and I also belongs to RGB space.

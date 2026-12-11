@@ -38,6 +38,13 @@ def hikmeans(data, num_centers, num_leaves, algorithm='LLOYD', verbose=False):
     if data.dtype != np.uint8:
         raise ValueError('Data should be uint8')
 
+    if num_centers < 2:
+        raise ValueError('num_centers must be >= 2 (a hierarchical tree '
+                         'needs at least two centres per level)')
+
+    if num_leaves < 1:
+        raise ValueError('num_leaves must be >= 1')
+
     if num_centers > data.shape[0]:
         raise ValueError('num_centers should be a positive integer smaller '
                          'than the number of data points')
