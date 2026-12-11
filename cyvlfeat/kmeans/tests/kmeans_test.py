@@ -204,6 +204,8 @@ def test_hikmeans():
     assert found_assignments.dtype == np.uint32
     assert found_assignments.shape == (num_data, tree_structure.depth)
 
+    assignments_2 = hikmeans_push(data, tree_structure)
+    assert np.allclose(found_assignments, assignments_2)
 
 
 def test_hikmeans_rejects_degenerate_parameters():
@@ -221,5 +223,3 @@ def test_hikmeans_rejects_degenerate_parameters():
 
     with pytest.raises(ValueError, match='num_leaves must be >= 1'):
         hikmeans(data, num_centers=2, num_leaves=0)
-    assignments_2 = hikmeans_push(data, tree_structure)
-    assert np.allclose(found_assignments, assignments_2)
